@@ -1,0 +1,12 @@
+# Dependency directory
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+*.log
+
+# macOS files
+.DS_Store
+._*
