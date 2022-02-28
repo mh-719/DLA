@@ -1,5 +1,7 @@
 import React from 'react';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import Main from './Main';
+import Footer from './Footer';
 
 const theme = createTheme({
   breakpoints: {
@@ -12,7 +14,8 @@ const theme = createTheme({
 
 const App = () => (
   <ThemeProvider theme={theme}>
-    {/**/}
+    <Main />
+    <Footer />
   </ThemeProvider>
 );
 
