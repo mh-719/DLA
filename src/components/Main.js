@@ -1,6 +1,7 @@
 import React from 'react';
 import Stack from '@mui/material/Stack';
 import Description from './Description';
+import Simulation from './Simulation';
 
 const Main = () => (
   <Stack
@@ -12,6 +13,7 @@ const Main = () => (
     mb={[3, 0]}
   >
     <Description />
+    <Simulation />
   </Stack>
 );
 
