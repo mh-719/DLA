@@ -42,6 +42,8 @@ const Controls = () => {
   const refs = {
     seed: React.useRef(seeds[0].value),
     size: React.useRef(sizes[0].value),
+    stickiness: React.useRef(1),
+    switchOn: React.useRef(false),
   };
 
   return (

@@ -4,8 +4,10 @@ import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import SeedSelect from './SeedSelect';
 import SizeSelect from './SizeSelect';
+import Slider from './Slider';
+import Switch from './Switch';
 
-const Settings = ({ seed, size }) => (
+const Settings = ({ seed, size, stickiness, switchOn }) => (
   <Box boxSizing="border-box" p={[2, 3]} width={[435, 'auto']}>
     <Grid
       container
@@ -20,6 +22,12 @@ const Settings = ({ seed, size }) => (
       <Grid item xs={6}>
         <SizeSelect size={size} />
       </Grid>
+      <Grid item xs>
+        <Slider stickiness={stickiness} />
+      </Grid>
+      <Grid item xs="auto">
+        <Switch switchOn={switchOn} />
+      </Grid>
     </Grid>
   </Box>
 );
@@ -27,6 +35,8 @@ const Settings = ({ seed, size }) => (
 Settings.propTypes = {
   seed: PropTypes.exact({ current: PropTypes.object }),
   size: PropTypes.exact({ current: PropTypes.object }),
+  stickiness: PropTypes.exact({ current: PropTypes.number }),
+  switchOn: PropTypes.exact({ current: PropTypes.bool }),
 };
 
 export default Settings;
