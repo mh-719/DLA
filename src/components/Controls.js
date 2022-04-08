@@ -4,6 +4,7 @@ import MuiDivider from '@mui/material/Divider';
 import { styled } from '@mui/material/styles';
 import Stack from '@mui/material/Stack';
 import Settings from './Settings';
+import Actions from './Actions';
 import seeds from '../simulation/seeds';
 import sizes from '../simulation/sizes';
 
@@ -49,6 +50,7 @@ const Controls = () => {
   return (
     <Div>
       <Settings {...refs} />
+      <Actions {...refs} />
     </Div>
   );
 };
