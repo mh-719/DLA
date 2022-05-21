@@ -60,13 +60,19 @@ const StyledSwitch = styled((props) => (
   },
 });
 
-const Switch = ({ switchOn }) => {
+const Switch = ({ switchOn, seed, cluster }) => {
   const handleChange = (event) => {
     const colorByDistance = event.target.checked;
     switchOn.current = colorByDistance;
 
     const display = document.getElementById('display');
     display.style.backgroundColor = colorByDistance ? '#000' : '#fff';
+
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    seed.current.model.styleCanvas?.(canvas, colorByDistance);
+    cluster.current.drawAll(ctx, colorByDistance);
   };
 
   return (
@@ -79,6 +85,8 @@ const Switch = ({ switchOn }) => {
 
 Switch.propTypes = {
   switchOn: PropTypes.exact({ current: PropTypes.bool }),
+  seed: PropTypes.exact({ current: PropTypes.object }),
+  cluster: PropTypes.exact({ current: PropTypes.object }),
 };
 
 export default Switch;

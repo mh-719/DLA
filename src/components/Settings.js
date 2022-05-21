@@ -7,7 +7,7 @@ import SizeSelect from './SizeSelect';
 import Slider from './Slider';
 import Switch from './Switch';
 
-const Settings = ({ seed, size, stickiness, switchOn }) => (
+const Settings = ({ seed, size, stickiness, switchOn, cluster }) => (
   <Box boxSizing="border-box" p={[2, 3]} width={[435, 'auto']}>
     <Grid
       container
@@ -26,7 +26,7 @@ const Settings = ({ seed, size, stickiness, switchOn }) => (
         <Slider stickiness={stickiness} />
       </Grid>
       <Grid item xs="auto">
-        <Switch switchOn={switchOn} />
+        <Switch switchOn={switchOn} seed={seed} cluster={cluster} />
       </Grid>
     </Grid>
   </Box>
@@ -37,6 +37,7 @@ Settings.propTypes = {
   size: PropTypes.exact({ current: PropTypes.object }),
   stickiness: PropTypes.exact({ current: PropTypes.number }),
   switchOn: PropTypes.exact({ current: PropTypes.bool }),
+  cluster: PropTypes.exact({ current: PropTypes.object }),
 };
 
 export default Settings;

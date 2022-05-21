@@ -45,6 +45,7 @@ const Controls = () => {
     size: React.useRef(sizes[0].value),
     stickiness: React.useRef(1),
     switchOn: React.useRef(false),
+    cluster: React.useRef(null),
   };
 
   return (
