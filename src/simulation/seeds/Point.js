@@ -1,5 +1,6 @@
 import Base from './Base';
 import Particle from '../Particle';
+import lerpColor from '../../utils/lerpColor';
 import { randomUniform } from '../../utils/random';
 import { _2PI } from '../../utils/constants';
 
@@ -14,7 +15,7 @@ export default class Point extends Base {
 
   init(ctx, colorByDistance) {
     ctx.translate(this.cx, this.cy);
-    const seed = new Particle(0, 0, this.particleSize.radius);
+    const seed = new Particle(0, 0, this.particleSize.radius, lerpColor());
     this.tree.add(seed);
     super.draw(ctx, seed, colorByDistance);
   }
@@ -29,6 +30,7 @@ export default class Point extends Base {
   add(p) {
     const d = p.length();
     const t = d / Math.min(this.cx, this.cy);
+    p.color = lerpColor(t);
 
     const r = this.particleSize.radius;
     p.isLast = (
