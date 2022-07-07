@@ -1,5 +1,6 @@
 import Point from './Point';
 import Line from './Line';
+import Rectangle from './Rectangle';
 
 export default [
   {
@@ -12,6 +13,12 @@ export default [
     description: 'Line',
     value: {
       model: Line,
+    },
+  },
+  {
+    description: 'Rectangle',
+    value: {
+      model: Rectangle,
     },
   },
 ];
